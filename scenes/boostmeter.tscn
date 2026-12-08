@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://drft4ngupai0x"]
+
+[ext_resource type="Script" uid="uid://kih2ahiq74yo" path="res://scenes/boostmeter.gd" id="1_rcj1r"]
+[ext_resource type="Texture2D" uid="uid://dihswidoanblv" path="res://assets/boostmeter.png" id="1_v5dly"]
+[ext_resource type="Texture2D" uid="uid://bigumtrwg0hk" path="res://assets/boostmeter_bar.png" id="3_1et0x"]
+
+[node name="Boostmeter" type="Container" unique_id=1531092736]
+offset_right = 95.0
+offset_bottom = 136.0
+script = ExtResource("1_rcj1r")
+
+[node name="Control" type="Control" parent="." unique_id=401690436]
+layout_mode = 2
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Control" unique_id=250627032]
+layout_mode = 0
+offset_right = 41.0
+offset_bottom = 68.0
+scale = Vector2(2, 2)
+max_value = 110.0
+fill_mode = 3
+texture_over = ExtResource("1_v5dly")
+texture_progress = ExtResource("3_1et0x")

@@ -1,0 +1,25 @@
+[remap]
+
+importer="font_data_image"
+type="FontFile"
+uid="uid://d34pha08esk1l"
+path="res://.godot/imported/bitfont.png-f4f7e256e3936e216d650658b873b68a.fontdata"
+
+[deps]
+
+source_file="res://bitfont.png"
+dest_files=["res://.godot/imported/bitfont.png-f4f7e256e3936e216d650658b873b68a.fontdata"]
+
+[params]
+
+character_ranges=PackedStringArray("\'1\' -7 6 0", "\'2\'-\'8\' -3 5 0", "\'9\' -5 5 0", "\'0\' -4 5 0", "\'-\' 2 5 0", "\'+\'", "\'/\'")
+kerning_pairs=PackedStringArray()
+columns=14
+rows=1
+image_margin=Rect2i(0, 0, 0, 0)
+character_margin=Rect2i(0, 0, 0, 0)
+ascent=0
+descent=0
+fallbacks=[]
+compress=true
+scaling_mode=0

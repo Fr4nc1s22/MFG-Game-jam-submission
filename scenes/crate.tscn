@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ren26wxprg28"]
+
+[ext_resource type="Texture2D" uid="uid://cr8ctcjbcgcwu" path="res://assets/crate.png" id="1_b66cd"]
+[ext_resource type="Script" uid="uid://bxk0114be86w2" path="res://scripts/crate.gd" id="1_dwt0d"]
+[ext_resource type="Texture2D" uid="uid://c7v84xap8jdh1" path="res://assets/plankpart.png" id="3_kn6iu"]
+[ext_resource type="Script" uid="uid://cq3bsvu2dotsv" path="res://scripts/cpu_particles_2d.gd" id="4_74u5o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m2g58"]
+size = Vector2(34, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ykry"]
+size = Vector2(42, 28)
+
+[sub_resource type="Gradient" id="Gradient_m2g58"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="crate" type="Node2D" unique_id=587141232]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=242776378]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1101748258]
+texture = ExtResource("1_b66cd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=154847917]
+shape = SubResource("RectangleShape2D_m2g58")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=361757173]
+script = ExtResource("1_dwt0d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1750366487]
+shape = SubResource("RectangleShape2D_8ykry")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1675221131]
+emitting = false
+amount = 12
+texture = ExtResource("3_kn6iu")
+lifetime = 1.04
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 0.4
+lifetime_randomness = 0.44
+direction = Vector2(0, -1)
+spread = 111.87
+gravity = Vector2(0, 100)
+initial_velocity_min = 24.3
+initial_velocity_max = 100.69
+angular_velocity_min = -90.0
+angular_velocity_max = 90.0
+color_ramp = SubResource("Gradient_m2g58")
+script = ExtResource("4_74u5o")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="finished" from="CPUParticles2D" to="CPUParticles2D" method="_on_finished"]

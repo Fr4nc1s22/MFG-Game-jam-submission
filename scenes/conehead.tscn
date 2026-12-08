@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dvq5o6tbcmf4s"]
+
+[ext_resource type="Texture2D" uid="uid://ct1ldcamqc8u2" path="res://assets/conehead.png" id="1_7xets"]
+[ext_resource type="Script" uid="uid://b81b775skh8wj" path="res://scripts/conehead.gd" id="1_jkulm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m2g58"]
+size = Vector2(18, 28)
+
+[node name="conehead" type="CharacterBody2D" unique_id=274126948]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_jkulm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1325547153]
+texture = ExtResource("1_7xets")
+
+[node name="walkcooldown" type="Timer" parent="." unique_id=365911878]
+one_shot = true
+
+[node name="shape" type="CollisionShape2D" parent="." unique_id=217146337]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_m2g58")
+
+[node name="collider" type="Area2D" parent="." unique_id=203937295]
+
+[node name="colliderShape" type="CollisionShape2D" parent="collider" unique_id=1097631392]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_m2g58")
