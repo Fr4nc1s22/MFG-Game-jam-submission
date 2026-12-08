@@ -47,6 +47,8 @@ func _physics_process(_delta: float) -> void:
 				speed-=friction*sign(speed)
 		else:
 			speed-=friction*sign(speed)
+		if abs(speed)<acceleration:
+			speed=0
 		
 		if jump and is_on_floor():
 			velocity.y=-jumppower
