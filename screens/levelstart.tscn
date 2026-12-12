@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cwkkwcs100orh"]
+
+[ext_resource type="Script" uid="uid://c74es8tm4wgtk" path="res://screens/levelstart.gd" id="1_ee4oe"]
+[ext_resource type="Texture2D" uid="uid://bfheqyjfckmn1" path="res://assets/shapehouse.png" id="1_fy80t"]
+[ext_resource type="Script" uid="uid://sdj5bmfa0uco" path="res://screens/spikeui.gd" id="2_ook83"]
+[ext_resource type="FontFile" uid="uid://d34pha08esk1l" path="res://bitfont.png" id="4_b2hyx"]
+
+[node name="Act 1 start" type="CanvasLayer" unique_id=589580040]
+layer = 3
+script = ExtResource("1_ee4oe")
+
+[node name="spike1" type="NinePatchRect" parent="." unique_id=1340276530]
+modulate = Color(0.40551153, 0.661007, 0.78481805, 1)
+offset_left = -220.0
+offset_top = 5.0
+offset_right = 885.0
+offset_bottom = 653.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -1)
+offset_transform_scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_fy80t")
+patch_margin_right = 15
+axis_stretch_vertical = 1
+script = ExtResource("2_ook83")
+
+[node name="spike2" type="NinePatchRect" parent="." unique_id=1613212842]
+modulate = Color(0.12314645, 0.18342221, 0.3503188, 1)
+offset_left = -209.0
+offset_top = 4.0
+offset_right = 864.0
+offset_bottom = 652.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 1)
+offset_transform_scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_fy80t")
+patch_margin_right = 15
+axis_stretch_vertical = 1
+script = ExtResource("2_ook83")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=196890369]
+offset_left = 39.0
+offset_top = 472.0
+offset_right = 223.0
+offset_bottom = 551.0
+scale = Vector2(2, 2)
+theme_override_fonts/normal_font = ExtResource("4_b2hyx")
+text = "ACT 1
+TUTORIAL"
+
+[node name="life" type="Timer" parent="." unique_id=1847453191]
+wait_time = 1.5
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="life" to="." method="_on_life_timeout"]

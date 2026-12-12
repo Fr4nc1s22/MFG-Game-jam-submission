@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://des755i52odlx"]
+
+[node name="CanvasGroup" type="CanvasGroup" unique_id=1741529237]
+
+[node name="Control" type="Control" parent="." unique_id=176857016]
+layout_mode = 3
+anchors_preset = 0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Container" type="Container" parent="Control" unique_id=1672474201]
+layout_mode = 0
+offset_right = 281.0
+offset_bottom = 161.0
+
+[node name="Container" type="Container" parent="Control/Container" unique_id=686299206]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Control/Container/Container" unique_id=108651763]
+layout_mode = 2

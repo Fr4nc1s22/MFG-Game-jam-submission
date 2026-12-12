@@ -4,6 +4,7 @@ extends Node2D
 
 @onready var colshape: CollisionShape2D = $"../StaticBody2D/CollisionShape2D"
 @onready var car: CharacterBody2D = $"../../../car"
+@onready var boom: AudioStreamPlayer = $"../boom"
 
 
 var speedbreak=300
@@ -33,9 +34,9 @@ func _on_body_entered(body: Node2D) -> void:
 		crate.queue_free()
 		body.stuntime=0.1
 		body.shakemag=1
-		
+		boom.playing=true
 		if Global.thrust<Global.maxthrust:
-			Global.thrust+=10
+			Global.thrust+=20
 		
 		body._stun()
 	pass # Replace with function body.

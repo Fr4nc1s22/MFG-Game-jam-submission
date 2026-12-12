@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bvq3m1wgibgml"]
+
+[ext_resource type="Script" uid="uid://kljlm11l8m5h" path="res://scenes/flag.gd" id="1_32e5v"]
+[ext_resource type="Texture2D" uid="uid://cvpnju85rb6ro" path="res://assets/flag.png" id="1_76ss4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m2g58"]
+size = Vector2(59, 70)
+
+[node name="flag" type="Area2D" unique_id=2078124379]
+process_mode = 3
+script = ExtResource("1_32e5v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=154334742]
+texture = ExtResource("1_76ss4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=243151001]
+position = Vector2(-8.5, -3)
+shape = SubResource("RectangleShape2D_m2g58")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

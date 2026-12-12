@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://buf1l5ygb3bg7"]
+
+[ext_resource type="Script" uid="uid://c1blktybxykss" path="res://heart.gd" id="1_ycbwg"]
+[ext_resource type="Texture2D" uid="uid://nek8efhwgawg" path="res://assets/heart.png" id="2_krgnv"]
+[ext_resource type="AudioStream" uid="uid://bpml1yimkrrn0" path="res://assets/heart.wav" id="3_krgnv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m2g58"]
+radius = 22.090721
+
+[sub_resource type="Gradient" id="Gradient_m2g58"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="heart" type="Area2D" unique_id=278098200]
+script = ExtResource("1_ycbwg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=451139019]
+texture = ExtResource("2_krgnv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1730053440]
+shape = SubResource("CircleShape2D_m2g58")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=2038974760]
+scale = Vector2(2, 2)
+emitting = false
+amount = 12
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+lifetime_randomness = 0.55
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.7
+initial_velocity_max = 142.43
+color_ramp = SubResource("Gradient_m2g58")
+
+[node name="heart" type="AudioStreamPlayer" parent="." unique_id=921650813]
+stream = ExtResource("3_krgnv")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

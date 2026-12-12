@@ -12,10 +12,10 @@ dest_files=["res://.godot/imported/bitfont.png-f4f7e256e3936e216d650658b873b68a.
 
 [params]
 
-character_ranges=PackedStringArray("\'1\' -7 6 0", "\'2\'-\'8\' -3 5 0", "\'9\' -5 5 0", "\'0\' -4 5 0", "\'-\' 2 5 0", "\'+\'", "\'/\'")
+character_ranges=PackedStringArray("\'1\' -7 6 0", "\'2\'-\'8\' -3 5 0", "\'9\' -5 5 0", "\'0\' -4 5 0", "\'-\' 2 5 0", "\'+\' -3 0 0", "\'/\' -3 5 0", "\'$\' 2 5", "\':\' -13 5 0", "\'A\' 0 0 0", "\'B\' -5 0 0", "\'C\'-\'L\' -5 ", "\'M\'-\'O\' -3", "\'P\'-\'Z\' -5 ", "\' \' -10")
 kerning_pairs=PackedStringArray()
-columns=14
-rows=1
+columns=15
+rows=3
 image_margin=Rect2i(0, 0, 0, 0)
 character_margin=Rect2i(0, 0, 0, 0)
 ascent=0

@@ -1,36 +1,82 @@
 [gd_scene format=3 uid="uid://dbxiiwmd1vtdv"]
 
 [ext_resource type="Script" uid="uid://7048l1dmgkom" path="res://scripts/camera.gd" id="1_cvpoc"]
-[ext_resource type="Script" uid="uid://c0id0yo3721bg" path="res://scripts/display.gd" id="2_kod1s"]
-[ext_resource type="PackedScene" uid="uid://drft4ngupai0x" path="res://scenes/boostmeter.tscn" id="3_tmlye"]
+[ext_resource type="FontFile" uid="uid://d34pha08esk1l" path="res://bitfont.png" id="2_kod1s"]
 
 [node name="playercam" type="Camera2D" unique_id=1496894162]
+process_mode = 3
 ignore_rotation = false
 zoom = Vector2(1.5, 1.5)
 limit_enabled = false
 rotation_smoothing_speed = 2.0
 script = ExtResource("1_cvpoc")
 
-[node name="UI" type="Control" parent="." unique_id=2113418160]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="pause" type="CanvasLayer" parent="." unique_id=1312498335]
+layer = 2
 
-[node name="Container" type="Container" parent="UI" unique_id=927632360]
+[node name="pausebg" type="ColorRect" parent="pause" unique_id=997739877]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.58431375)
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="pause/pausebg" unique_id=2140753098]
 layout_mode = 0
-offset_left = -384.0
-offset_top = -216.0
-offset_right = 384.0
-offset_bottom = 216.0
-script = ExtResource("2_kod1s")
+offset_right = 1152.0
+offset_bottom = 648.0
 
-[node name="Control" type="Control" parent="UI/Container" unique_id=327553644]
+[node name="MarginContainer" type="MarginContainer" parent="pause/pausebg/VBoxContainer" unique_id=2058278754]
 layout_mode = 2
+theme_override_constants/margin_left = 400
+theme_override_constants/margin_top = 300
+theme_override_constants/margin_right = 400
 
-[node name="Boostmeter" parent="UI/Container/Control" unique_id=1531092736 instance=ExtResource("3_tmlye")]
-layout_mode = 0
-offset_left = 673.0
-offset_top = 286.0
-offset_right = 768.0
-offset_bottom = 422.0
+[node name="resume" type="Button" parent="pause/pausebg/VBoxContainer/MarginContainer" unique_id=122860324]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_kod1s")
+text = "RESUME"
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="pause/pausebg/VBoxContainer" unique_id=1061064149]
+layout_mode = 2
+theme_override_constants/margin_left = 400
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 400
+
+[node name="exit to menu" type="Button" parent="pause/pausebg/VBoxContainer/MarginContainer2" unique_id=337232832]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_kod1s")
+text = "EXIT TO MENU
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="pause/pausebg/VBoxContainer" unique_id=672610494]
+layout_mode = 2
+theme_override_constants/margin_left = 400
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 400
+
+[node name="retry" type="Button" parent="pause/pausebg/VBoxContainer/MarginContainer3" unique_id=493953320]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_kod1s")
+text = "RETRY
+
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Timer" type="Timer" parent="." unique_id=901963734]
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1016169589]
+layer = 4
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2128824045]
+offset_left = -1.0
+offset_top = -770.0
+offset_right = 1151.0
+color = Color(0.015686275, 0.023529412, 0.047058824, 1)
+
+[connection signal="pressed" from="pause/pausebg/VBoxContainer/MarginContainer/resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="pause/pausebg/VBoxContainer/MarginContainer2/exit to menu" to="." method="_on_exit_to_menu_pressed"]
+[connection signal="pressed" from="pause/pausebg/VBoxContainer/MarginContainer3/retry" to="." method="_on_retry_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

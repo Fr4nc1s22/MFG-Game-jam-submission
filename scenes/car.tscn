@@ -3,9 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://jp0ewsmvwk1j" path="res://assets/car.png" id="1_c35m8"]
 [ext_resource type="Script" uid="uid://d2bnn0uqlpf81" path="res://scripts/car.gd" id="1_qt2eu"]
 [ext_resource type="Script" uid="uid://dodgrr0nmw31p" path="res://scripts/colcheck.gd" id="3_50v30"]
+[ext_resource type="AudioStream" uid="uid://dni7b5sbwwdsa" path="res://assets/boom.mp3" id="4_jtldb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_50v30"]
-size = Vector2(63, 20)
+size = Vector2(46.5, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qt2eu"]
 atlas = ExtResource("1_c35m8")
@@ -30,7 +31,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3mrxu"]
-size = Vector2(27, 50)
+size = Vector2(25.25, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m2g58"]
+size = Vector2(53, 28)
 
 [node name="car" type="CharacterBody2D" unique_id=1843090190]
 script = ExtResource("1_qt2eu")
@@ -38,16 +42,17 @@ script = ExtResource("1_qt2eu")
 [node name="colcheck" type="Area2D" parent="." unique_id=858615744]
 script = ExtResource("3_50v30")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="colcheck" unique_id=2067037148]
-position = Vector2(0, 14)
+[node name="hitcheck" type="CollisionShape2D" parent="colcheck" unique_id=2067037148]
+position = Vector2(22.75, 0)
 shape = SubResource("RectangleShape2D_50v30")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1758390940]
 sprite_frames = SubResource("SpriteFrames_jtldb")
 animation = &"idle"
+offset = Vector2(0, -9.455)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=802940330]
-position = Vector2(0, 14.5)
+[node name="platbox" type="CollisionShape2D" parent="." unique_id=802940330]
+position = Vector2(0, 4)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_3mrxu")
 
@@ -55,4 +60,37 @@ shape = SubResource("RectangleShape2D_3mrxu")
 wait_time = 0.2
 one_shot = true
 
+[node name="death" type="Node2D" parent="." unique_id=1550058194]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="death" unique_id=1853154241]
+layer = 4
+
+[node name="ColorRect" type="ColorRect" parent="death/CanvasLayer" unique_id=1719303902]
+z_index = 1262
+z_as_relative = false
+offset_top = -1990.0
+offset_right = 3192.0
+color = Color(0, 0, 0, 1)
+
+[node name="colbox" type="Area2D" parent="." unique_id=1039215895]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="colbox" unique_id=1818976635]
+position = Vector2(1, 4)
+shape = SubResource("RectangleShape2D_m2g58")
+
+[node name="respawntime" type="Timer" parent="." unique_id=1930499064]
+one_shot = true
+
+[node name="hittime" type="Timer" parent="." unique_id=1485439983]
+wait_time = 0.5
+one_shot = true
+
+[node name="boom" type="AudioStreamPlayer" parent="." unique_id=1045520232]
+stream = ExtResource("4_jtldb")
+max_polyphony = 4
+
 [connection signal="body_entered" from="colcheck" to="colcheck" method="_on_body_entered"]
+[connection signal="timeout" from="stun" to="." method="_on_stun_timeout"]
+[connection signal="body_entered" from="colbox" to="." method="_on_colbox_body_entered"]
+[connection signal="timeout" from="respawntime" to="." method="_on_respawntime_timeout"]
+[connection signal="timeout" from="hittime" to="." method="_on_hittime_timeout"]

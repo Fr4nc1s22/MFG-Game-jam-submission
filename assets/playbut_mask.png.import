@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://runmn1updi38"
+path="res://.godot/imported/playbut_mask.png-6d83e5858ffa6115d8d9f857605305a7.res"
+
+[deps]
+
+source_file="res://assets/playbut_mask.png"
+dest_files=["res://.godot/imported/playbut_mask.png-6d83e5858ffa6115d8d9f857605305a7.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

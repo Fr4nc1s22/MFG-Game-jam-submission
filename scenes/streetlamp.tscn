@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ce7e7kqhowo06"]
+
+[ext_resource type="Texture2D" uid="uid://dbv0lslesg44u" path="res://assets/streetlamp.png" id="1_dhixf"]
+[ext_resource type="Texture2D" uid="uid://cw2cah7ku23bc" path="res://assets/conelight.png" id="2_ku0tr"]
+
+[node name="streetlamp" type="Sprite2D" unique_id=1296286604]
+z_index = -100
+texture = ExtResource("1_dhixf")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=272637246]
+position = Vector2(0, 7.5)
+scale = Vector2(0.75, 0.84375)
+color = Color(1, 1, 0.69803923, 1)
+energy = 0.2
+texture = ExtResource("2_ku0tr")

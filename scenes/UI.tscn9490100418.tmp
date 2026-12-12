@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://byqvb0tp752gh"]
+
+[ext_resource type="Script" uid="uid://c0id0yo3721bg" path="res://scripts/display.gd" id="1_mg525"]
+[ext_resource type="PackedScene" uid="uid://drft4ngupai0x" path="res://scenes/boostmeter.tscn" id="2_kfwc7"]
+[ext_resource type="Script" uid="uid://lfc85c7qv828" path="res://scenes/container.gd" id="3_4a2ha"]
+[ext_resource type="Texture2D" uid="uid://fne2resdbir4" path="res://assets/wheel.png" id="4_g6s7q"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=799643948]
+offset = Vector2(569, 317)
+scale = Vector2(1.5, 1.5)
+transform = Transform2D(1.5, 0, 0, 1.5, 569, 317)
+
+[node name="UI" type="Control" parent="." unique_id=87316578]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="numbers" type="Container" parent="UI" unique_id=321506941]
+layout_mode = 0
+offset_left = -384.0
+offset_top = -216.0
+offset_right = 384.0
+offset_bottom = 216.0
+script = ExtResource("1_mg525")
+
+[node name="boostmeter" type="Control" parent="UI/numbers" unique_id=1991508107]
+layout_mode = 2
+
+[node name="Boostmeter" parent="UI/numbers/boostmeter" unique_id=1531092736 instance=ExtResource("2_kfwc7")]
+layout_mode = 0
+offset_left = 663.3333
+offset_top = 338.0
+offset_right = 758.3333
+offset_bottom = 474.0
+
+[node name="Control" type="Control" parent="UI/numbers" unique_id=323743823]
+layout_mode = 2
+
+[node name="Container" type="Container" parent="UI/numbers/Control" unique_id=449522742]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_4a2ha")
+
+[node name="wheel" type="Sprite2D" parent="UI/numbers/Control/Container" unique_id=67497838]
+position = Vector2(5, 5)
+scale = Vector2(2, 2)
+texture = ExtResource("4_g6s7q")

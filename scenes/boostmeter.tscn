@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://drft4ngupai0x"]
 
 [ext_resource type="Script" uid="uid://kih2ahiq74yo" path="res://scenes/boostmeter.gd" id="1_rcj1r"]
-[ext_resource type="Texture2D" uid="uid://dihswidoanblv" path="res://assets/boostmeter.png" id="1_v5dly"]
-[ext_resource type="Texture2D" uid="uid://bigumtrwg0hk" path="res://assets/boostmeter_bar.png" id="3_1et0x"]
+[ext_resource type="Texture2D" uid="uid://c4if30id1s4fe" path="res://assets/numbers.png" id="2_1et0x"]
+[ext_resource type="Texture2D" uid="uid://dkemoppqwcshm" path="res://assets/crank.png" id="3_ir4do"]
 
 [node name="Boostmeter" type="Container" unique_id=1531092736]
 offset_right = 95.0
@@ -12,12 +12,12 @@ script = ExtResource("1_rcj1r")
 [node name="Control" type="Control" parent="." unique_id=401690436]
 layout_mode = 2
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="Control" unique_id=250627032]
-layout_mode = 0
-offset_right = 41.0
-offset_bottom = 68.0
-scale = Vector2(2, 2)
-max_value = 110.0
-fill_mode = 3
-texture_over = ExtResource("1_v5dly")
-texture_progress = ExtResource("3_1et0x")
+[node name="num" type="Sprite2D" parent="Control" unique_id=1685204097]
+position = Vector2(48, 64)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_1et0x")
+
+[node name="crank" type="Sprite2D" parent="Control" unique_id=771453814]
+position = Vector2(46, 48)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("3_ir4do")

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://4tah1p6k8q7c"]
+
+[ext_resource type="Texture2D" uid="uid://d0piw21womjhq" path="res://assets/crankeduplogo.png" id="1_dtkyu"]
+[ext_resource type="FontFile" uid="uid://d34pha08esk1l" path="res://bitfont.png" id="1_sla5p"]
+[ext_resource type="Script" uid="uid://di5bem3jrhk1b" path="res://scenes/play.gd" id="4_cn2sd"]
+
+[node name="Main Menu" type="Node2D" unique_id=918072217]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1978868932]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1768742006]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1684966697]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -593.0
+offset_top = -332.0
+offset_right = 560.0
+offset_bottom = 316.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=871877040]
+layout_mode = 0
+offset_left = 584.0
+offset_top = 329.0
+offset_right = 1989.0
+offset_bottom = 1184.0
+color = Color(0.01535597, 0.02232496, 0.047874227, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=921200805]
+position = Vector2(295, 130)
+scale = Vector2(2, 2)
+texture = ExtResource("1_dtkyu")
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1352115850]
+offset_left = 53.0
+offset_top = 300.0
+offset_right = 390.0
+offset_bottom = 349.0
+theme_override_fonts/font = ExtResource("1_sla5p")
+text = "START GAME
+"
+script = ExtResource("4_cn2sd")
+
+[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer/Button" method="_on_pressed"]
