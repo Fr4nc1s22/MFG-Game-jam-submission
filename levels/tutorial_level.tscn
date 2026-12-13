@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://c0s3h4cjgx43p" path="res://assets/cratetut.png" id="13_pvf62"]
 [ext_resource type="PackedScene" uid="uid://cwkkwcs100orh" path="res://screens/levelstart.tscn" id="14_bvi2h"]
 [ext_resource type="Texture2D" uid="uid://f1a6chr11op7" path="res://assets/attacktut.png" id="15_rfm7h"]
+[ext_resource type="AudioStream" uid="uid://bbvpaed3faxum" path="res://assets/main gameplay soundtrack.mp3" id="19_ylsy7"]
 
 [node name="Tutorial Level" type="Node2D" unique_id=392157733]
 
@@ -225,3 +226,8 @@ position = Vector2(2208, -209)
 
 [node name="conehead4" parent="entities" unique_id=485549210 instance=ExtResource("8_2dtan")]
 position = Vector2(2218, -108)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1661066031]
+stream = ExtResource("19_ylsy7")
+volume_db = -7.754
+autoplay = true

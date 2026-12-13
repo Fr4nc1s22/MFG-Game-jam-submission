@@ -8,6 +8,7 @@ extends CharacterBody2D
 @onready var respawntime: Timer = $respawntime
 @onready var hittime: Timer = $hittime
 @onready var hitcheck: CollisionShape2D = $colcheck/hitcheck
+@onready var respawn: AudioStreamPlayer = $respawn
 
 
 
@@ -147,6 +148,8 @@ func _stun():
 func _respawn():
 	respawning=true
 	dead=true
+	if !respawn.playing:
+		respawn.playing=true
 	var size=playercam.get_viewport_rect().size
 	
 	if ds.offset.y>size.y:
@@ -157,6 +160,7 @@ func _respawn():
 
 func _on_respawntime_timeout() -> void:
 	_respawn()
+	
 	Global.deaths+=1
 	pass # Replace with function body.
 	

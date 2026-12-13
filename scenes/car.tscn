@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d2bnn0uqlpf81" path="res://scripts/car.gd" id="1_qt2eu"]
 [ext_resource type="Script" uid="uid://dodgrr0nmw31p" path="res://scripts/colcheck.gd" id="3_50v30"]
 [ext_resource type="AudioStream" uid="uid://dni7b5sbwwdsa" path="res://assets/boom.mp3" id="4_jtldb"]
+[ext_resource type="AudioStream" uid="uid://dopmbcbgfjgrd" path="res://assets/losing screen.mp3" id="5_3mrxu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_50v30"]
 size = Vector2(46.5, 30)
@@ -88,6 +89,9 @@ one_shot = true
 [node name="boom" type="AudioStreamPlayer" parent="." unique_id=1045520232]
 stream = ExtResource("4_jtldb")
 max_polyphony = 4
+
+[node name="respawn" type="AudioStreamPlayer" parent="." unique_id=1447780985]
+stream = ExtResource("5_3mrxu")
 
 [connection signal="body_entered" from="colcheck" to="colcheck" method="_on_body_entered"]
 [connection signal="timeout" from="stun" to="." method="_on_stun_timeout"]
